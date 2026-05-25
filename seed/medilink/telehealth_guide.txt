@@ -1,0 +1,30 @@
+title: MediLink Telehealth Guide
+
+What is telehealth?
+MediLink telehealth lets you meet with your provider via secure video or phone call without visiting a clinic. Telehealth visits are available for most non-emergency conditions including follow-ups, chronic disease management, mental health consultations, prescription refill discussions, and minor illness assessment.
+
+Technical requirements:
+- Device: smartphone, tablet, or computer with a front-facing camera and microphone
+- Browser: Chrome 80+, Firefox 75+, Safari 13+, or the MediLink mobile app (iOS 14+ / Android 9+)
+- Internet: minimum 5 Mbps upload and download for stable video
+- Test your setup at telehealth.medilink.health/test before your visit
+
+Starting your visit:
+1. Log in to the Patient Portal or MediLink app 10 minutes before your appointment
+2. Navigate to Appointments > Upcoming > Join Telehealth Visit
+3. Grant camera and microphone permissions when prompted
+4. You will be placed in a virtual waiting room; your provider will admit you at the scheduled time
+
+Privacy and security:
+All MediLink telehealth sessions are encrypted end-to-end using TLS 1.3. Sessions are not recorded without your explicit written consent. Our telehealth platform is HIPAA-compliant and BAA-signed with all technology partners.
+
+What telehealth cannot replace:
+Telehealth is not appropriate for medical emergencies (call 911), conditions requiring physical examination, procedures, imaging, or lab work requiring an in-person visit. Your provider will refer you to in-person care when clinically necessary.
+
+Telehealth in other states:
+Provider licensure is state-specific. MediLink providers are licensed in CO, AZ, TX, FL, and IL. If you are temporarily in another state, contact scheduling to confirm availability.
+
+Insurance coverage:
+Most insurance plans cover telehealth at the same copay as in-person visits. Verify your specific coverage at portal.medilink.health/insurance.
+
+Technical support: techsupport@medilink.health | 1-888-MEDILINK ext. 4

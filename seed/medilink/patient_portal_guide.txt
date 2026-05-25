@@ -1,0 +1,27 @@
+title: MediLink Patient Portal Guide
+
+Accessing the portal:
+Visit portal.medilink.health or download the MediLink app (iOS / Android). First-time users: click "Create Account" and enter the activation code from your welcome email. If you did not receive an activation code, call 1-888-MEDILINK.
+
+Portal features:
+- Appointments: schedule, view, reschedule, and cancel visits
+- Messages: send secure messages to your care team (response within 1 business day)
+- Test Results: view lab and imaging results as soon as they are released by your provider
+- Medications: view current prescriptions and request refills
+- Billing: view statements, pay balances, set up payment plans, and download EOBs
+- Health Records: download your complete medical record in CCD or PDF format
+- Referrals: request and track referrals to specialists
+
+Secure messaging:
+Portal messages are encrypted and HIPAA-compliant. Do not use messages for emergencies — call 911 or go to the nearest ER. Providers and care team members respond to messages within 1 business day.
+
+Medical records:
+Request your complete medical record under My Health > Health Records > Request Records. Records are available for download within 3 business days at no charge. For paper copies, a processing fee of $0.25/page applies.
+
+Proxy access:
+Parents and legal guardians can request access to a minor's portal account (for children under 12) via Settings > Proxy Access > Add Proxy. Adult patients can authorize a caregiver proxy under the same menu. Proxy access requires identity verification.
+
+Password and security:
+Use a strong, unique password. MediLink supports two-factor authentication (2FA) via SMS or authenticator app — enable it under Settings > Security. If you suspect unauthorized access, call 1-888-MEDILINK immediately and we will lock your account.
+
+Technical support: techsupport@medilink.health | 1-888-MEDILINK ext. 4

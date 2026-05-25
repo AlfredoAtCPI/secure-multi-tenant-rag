@@ -1,0 +1,36 @@
+title: NovaPay Chargeback & Dispute Guide
+
+What is a chargeback?
+A chargeback occurs when a cardholder disputes a transaction with their bank. The bank reverses the charge and debits your NovaPay account. Chargebacks differ from refunds: they are initiated by the cardholder's bank, not by you, and carry a $25 dispute fee.
+
+Notification:
+You will receive an email and Dashboard notification within 24 hours of a chargeback being filed. The dispute will appear under Payments > Disputes with a response deadline.
+
+Response deadlines:
+You have 5 business days from the notification date to submit evidence. Missing the deadline results in an automatic loss and the chargeback fee is not refunded.
+
+Evidence to submit:
+- Transaction receipt or order confirmation
+- Proof of delivery (tracking number, carrier confirmation, or signature)
+- Customer communication (emails, chat logs) showing the customer received the product
+- Refund policy shown to the customer at time of purchase
+- For digital goods: IP address, device ID, login activity showing customer accessed the product
+
+Submitting evidence:
+Upload all documents via Dashboard > Payments > Disputes > [Dispute ID] > Submit Evidence. Supported formats: PDF, PNG, JPG (max 10MB per file).
+
+Dispute outcomes:
+- Won: the chargeback is reversed, funds are returned, and the $25 fee is waived
+- Lost: the disputed amount and $25 fee remain debited from your account
+- Outcomes are typically communicated within 75 days of the original dispute date
+
+Preventing chargebacks:
+- Use clear, recognizable billing descriptors (set under Settings > Business Details)
+- Send delivery confirmations and tracking numbers automatically
+- Respond promptly to customer complaints before they escalate
+- Enable 3D Secure for high-value transactions
+
+Chargeback rate threshold:
+Merchants exceeding a 1% chargeback rate are placed on a watch list. Sustained rates above 2% may result in account suspension.
+
+Contact: disputes@novapay.io

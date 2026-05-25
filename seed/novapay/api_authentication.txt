@@ -1,0 +1,27 @@
+title: NovaPay API Authentication Guide
+
+NovaPay uses API key-based authentication for all merchant integrations. Each merchant account is issued a unique API key pair: a publishable key for client-side operations and a secret key for server-side requests. Never expose your secret key in client-side code or public repositories.
+
+Authentication headers:
+All API requests must include the header: Authorization: Bearer <your_secret_key>
+
+API key scopes:
+- read: retrieve transaction data and reports
+- write: create charges, refunds, and payment intents
+- admin: manage webhooks, team members, and account settings
+
+Rotating keys:
+Keys can be rotated from the NovaPay Dashboard under Settings > API Keys. After rotating, old keys remain valid for 24 hours to allow for zero-downtime deployments. After 24 hours, old keys are permanently revoked.
+
+Rate limits:
+- Standard tier: 100 requests/second
+- Growth tier: 500 requests/second
+- Enterprise tier: custom limits negotiated with your account manager
+
+Webhook signature verification:
+All NovaPay webhooks include an X-NovaPay-Signature header. Verify this signature using your webhook secret to prevent replay attacks. Use the HMAC-SHA256 algorithm with your webhook secret as the key and the raw request body as the message.
+
+IP allowlisting:
+Enterprise merchants can restrict API access to specific IP ranges via the Dashboard under Security > IP Allowlist. Changes take effect within 5 minutes.
+
+Contact: api-support@novapay.io

@@ -1,0 +1,29 @@
+title: NovaPay Merchant Onboarding Guide
+
+Step 1: Create your account
+Visit dashboard.novapay.io and sign up with your business email. You will need to verify your email before proceeding. Business accounts require a valid EIN (Employer Identification Number) or SSN for sole proprietors.
+
+Step 2: Business verification (KYB)
+NovaPay is required by law to verify the identity of all merchants. Upload the following documents via the Dashboard under Settings > Verification:
+- Government-issued photo ID for the business owner
+- Proof of business address (utility bill or bank statement dated within 90 days)
+- Business registration documents (Articles of Incorporation or DBA filing)
+
+Verification typically completes within 1-2 business days. High-risk categories may require additional documentation.
+
+Step 3: Connect your bank account
+Navigate to Settings > Payouts and add your business bank account. Micro-deposit verification takes 1-2 business days. Instant verification is available for supported banks via Plaid.
+
+Step 4: Set up your integration
+Choose your integration path:
+- No-code: use NovaPay Payment Links or the hosted checkout page
+- Low-code: embed the NovaPay.js drop-in UI component
+- Full API: use the REST API with your server-side secret key
+
+Step 5: Test in sandbox mode
+All new accounts start in sandbox mode. Use test card numbers from our documentation to simulate successful payments, declines, and disputes. Sandbox transactions never result in real charges.
+
+Step 6: Go live
+Submit a go-live request from the Dashboard. Our team reviews integrations for compliance and security before enabling live processing. Review typically takes 24 hours.
+
+Questions: onboarding@novapay.io | 1-800-NOVAPAY (Mon-Fri 9am-6pm EST)

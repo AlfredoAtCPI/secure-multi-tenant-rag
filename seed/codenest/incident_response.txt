@@ -1,0 +1,31 @@
+title: CodeNest Incident Response Playbook
+
+Severity levels:
+- SEV1: complete service outage or data loss affecting all users. Response: immediate, 24/7
+- SEV2: major feature unavailable or significant performance degradation (>50% of users). Response: within 15 minutes
+- SEV3: minor feature degraded, workaround available. Response: within 2 hours during business hours
+- SEV4: cosmetic issue or edge-case bug. Response: next business day
+
+Declaring an incident:
+Any engineer can declare an incident. If in doubt, declare one — it is always easier to downgrade severity than to delay response. To declare: type /incident in any Slack channel. PagerDuty will automatically page the on-call engineer.
+
+Incident commander (IC) responsibilities:
+The first senior engineer on the scene becomes the IC until explicitly handed off. IC responsibilities:
+- Maintain a running timeline in the incident Slack thread (every 5-10 minutes)
+- Coordinate investigation — assign sub-tasks, avoid duplication
+- Own external communication (status page updates)
+- Call the all-clear when service is restored
+
+Status page updates:
+Update status.codenest.dev within 5 minutes of declaring a SEV1 or SEV2 incident. Use the Statuspage API or the #incidents Slack bot: /status update [component] [status] [message]. Update at least every 20 minutes until resolved.
+
+Runbook for common issues:
+- High DB CPU: check slow query log in RDS Performance Insights; identify and kill blocking queries
+- Memory leak: rolling restart via ECS: `aws ecs update-service --force-new-deployment --cluster prod --service [name]`
+- Elevated 5xx errors: check recent deployments first; roll back if correlated
+- Cache stampede: temporarily disable cache invalidation and warm cache manually
+
+Post-incident review (PIR):
+All SEV1 and SEV2 incidents require a PIR within 3 business days. PIR template is in Notion > Engineering > Incident Reviews. Focus on timeline, root cause, contributing factors, and action items. Blameless culture: the goal is systemic improvement, not individual fault.
+
+On-call rotation: managed in PagerDuty. Swap requests via #on-call-swaps Slack channel.

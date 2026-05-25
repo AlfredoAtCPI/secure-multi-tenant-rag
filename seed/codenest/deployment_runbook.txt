@@ -1,0 +1,35 @@
+title: CodeNest Production Deployment Runbook
+
+Pre-deployment checklist:
+Before any production deployment, the engineer on duty must confirm:
+- [ ] All CI checks pass on the release branch (green in GitHub Actions)
+- [ ] PR has at least 2 approvals from senior engineers
+- [ ] Changelog entry written and merged
+- [ ] Feature flags configured for gradual rollout if applicable
+- [ ] Rollback plan documented in the deployment ticket
+- [ ] On-call engineer notified and available during the deploy window
+
+Deployment windows:
+Production deployments are permitted only during the following windows to minimize user impact:
+- Preferred: Tuesday–Thursday 10am-12pm EST
+- Avoid: Monday (post-weekend spike), Friday (weekend risk), and 4pm-8pm EST (peak traffic)
+- Emergency hotfixes: any time, with incident commander approval
+
+Deployment steps:
+1. Create a deployment ticket in Linear with the release tag, engineer, and expected duration
+2. Announce in #deployments Slack channel: "Deploying [service] v[version] — ETA [X] minutes"
+3. Run deployment via GitHub Actions: trigger the "Deploy to Production" workflow from the release tag
+4. Monitor CloudWatch dashboards for error rate, p99 latency, and CPU utilization for 15 minutes post-deploy
+5. Run smoke tests: execute `make smoke-test ENV=prod` from your local machine
+6. Mark deployment ticket as complete and post in #deployments: "Deploy complete. All checks green."
+
+Rollback procedure:
+If error rate increases more than 2x baseline or p99 latency exceeds 2 seconds, initiate rollback immediately:
+1. Trigger "Rollback Production" workflow in GitHub Actions (select previous stable tag)
+2. Alert #incidents channel
+3. Open an incident ticket — see Incident Response Runbook
+
+Deployment freeze periods:
+No production deployments during: major holidays, company all-hands weeks, and the 72 hours before a scheduled major release. Freeze periods are posted in the #engineering Slack channel calendar.
+
+Questions: post in #deployments or contact the platform team at platform@codenest.dev

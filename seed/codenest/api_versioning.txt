@@ -1,0 +1,39 @@
+title: CodeNest API Versioning Policy
+
+Versioning scheme:
+CodeNest APIs use URI-based versioning: /api/v1/, /api/v2/. A version bump is required for any breaking change. Non-breaking additions (new optional fields, new endpoints) do not require a version bump.
+
+What counts as a breaking change:
+- Removing or renaming a field in a response
+- Changing a field's type
+- Removing an endpoint
+- Making a previously optional request field required
+- Changing HTTP status codes for existing responses
+- Modifying authentication requirements
+
+Deprecation policy:
+Deprecated versions receive a minimum 6-month notice before sunset. Deprecation is communicated via:
+- Deprecation-Warning header in API responses
+- Email to all active API consumers (registered webhook endpoints)
+- Changelog entry and announcement in #api-updates Slack channel
+
+Version lifecycle:
+- Current: fully supported, receives new features and bug fixes
+- Maintenance: receives security patches and critical bug fixes only
+- Deprecated: notice period active; no new fixes
+- Sunset: returns 410 Gone for all requests
+
+Active versions:
+- v2: current (released 2025-01)
+- v1: maintenance (deprecated 2025-06-01, sunset 2025-12-01)
+
+Adding new versions:
+1. Open an RFC in GitHub Discussions describing the breaking changes and migration path
+2. RFC must be approved by the platform team and at least two API consumer teams
+3. Implement under feature flag, run in parallel with existing version for 30 days before promoting
+4. Publish migration guide in docs before announcing deprecation of previous version
+
+Client versioning headers:
+Include X-CodeNest-Client-Version in all API requests so we can contact clients using deprecated endpoints. Clients omitting this header will receive a warning in the API response.
+
+Questions: post in #api-design or contact platform@codenest.dev

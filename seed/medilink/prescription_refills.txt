@@ -1,0 +1,26 @@
+title: MediLink Prescription Refill Guide
+
+Requesting a refill:
+Submit refill requests at least 5-7 business days before you run out of medication. Use one of these methods:
+- Patient Portal: Medications > Request Refill > select medication > submit
+- MediLink app: tap My Health > Medications > Refill
+- Pharmacy: ask your pharmacy to send an electronic refill request directly to your provider
+- Phone: call 1-888-MEDILINK ext. 3 (Mon-Fri 8am-5pm)
+
+Processing time:
+Most refill requests are reviewed within 1-2 business days. Controlled substances require a provider visit or telehealth consultation before a new prescription can be issued. Refills for chronic conditions managed with regular check-ins are typically approved faster.
+
+Controlled substances:
+MediLink follows all DEA and state regulations for Schedule II-V medications. Schedule II medications (e.g., Adderall, Ritalin, OxyContin) cannot be electronically prescribed and require a paper prescription or a compliant e-prescribe system. Telehealth prescribing of controlled substances requires a prior in-person relationship with your provider in most states.
+
+90-day supplies:
+For maintenance medications (e.g., blood pressure, diabetes, thyroid), ask your provider for a 90-day supply to reduce refill frequency. Most insurance plans offer lower copays for 90-day supplies through a mail-order pharmacy.
+
+Pharmacy preferences:
+Update your preferred pharmacy in Portal > My Profile > Pharmacy. MediLink e-prescribes to all major retail and mail-order pharmacies in the US.
+
+Medication questions:
+Contact your care team via secure message in Portal > Messages > New Message to your provider. For urgent medication concerns, call 1-888-MEDILINK.
+
+Prior authorizations:
+Some medications require prior authorization (PA) from your insurance. MediLink's PA team submits requests on your behalf within 24 hours of identifying a PA requirement. PA decisions from insurance typically take 3-5 business days.

@@ -1,0 +1,28 @@
+title: NovaPay Fraud Detection & Prevention
+
+NovaPay's fraud engine evaluates every transaction in under 50 milliseconds using a combination of machine learning models, rule-based filters, and real-time signals.
+
+Risk scoring:
+Each transaction receives a risk score from 0 (safe) to 100 (high risk). Scores above 75 are automatically declined. Scores between 50-75 trigger 3D Secure authentication. Merchants can adjust these thresholds in Dashboard > Fraud Settings.
+
+Signals evaluated:
+- Card BIN country vs. billing address country
+- Velocity checks: number of transactions per card, email, and IP in the past hour
+- Device fingerprint and browser characteristics
+- Purchase amount relative to cardholder's average spend
+- Shipping address risk (freight forwarders, high-chargeback zip codes)
+
+3D Secure (3DS2):
+NovaPay supports 3DS2 for eligible card networks. When triggered, the cardholder completes an additional authentication step with their bank. Liability for fraudulent chargebacks shifts to the card network when 3DS2 authentication succeeds.
+
+Blocked lists:
+Merchants can block specific card numbers, emails, IP addresses, or device fingerprints via Dashboard > Fraud Settings > Block Lists. Blocks take effect immediately.
+
+Radar Rules (custom rules):
+Enterprise merchants can write custom fraud rules using NovaPay's Radar Rules engine. Rules use a simple condition syntax: e.g., block if :card_country: != :billing_country: and :amount: > 200.
+
+Reporting fraud:
+If you identify fraudulent activity on your account, report it immediately to fraud@novapay.io or call 1-800-NOVAPAY. Our team will freeze affected cards and open an investigation within 2 hours.
+
+False positive rate:
+NovaPay maintains a false positive rate below 0.3%. If you believe a legitimate transaction was declined, you can allowlist specific cards or request a manual review via the Dashboard.

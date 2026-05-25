@@ -1,0 +1,33 @@
+title: CodeNest On-Call Engineer Guide
+
+On-call schedule:
+CodeNest runs a weekly on-call rotation managed in PagerDuty. Each rotation runs Monday 9am to the following Monday 9am EST. The schedule is published 4 weeks in advance in PagerDuty and mirrored to the #on-call Slack channel.
+
+What you are responsible for during on-call:
+- Acknowledge PagerDuty alerts within 5 minutes (SEV1/SEV2) or 30 minutes (SEV3)
+- Triage and lead incident response for any production issue
+- Update the status page and internal #incidents channel during active incidents
+- Hand off open issues with full context at the end of your rotation
+
+Before your rotation starts:
+- Ensure your PagerDuty contact info (phone, SMS) is current
+- Review open incidents and known issues from the previous rotation in the #on-call Slack channel
+- Check that you have production access and your AWS credentials are not expired
+- Bookmark the runbooks: runbooks.codenest.dev
+
+Escalation path:
+If you cannot resolve an issue within 30 minutes for SEV1 or 1 hour for SEV2, escalate:
+1. Page the secondary on-call (PagerDuty escalation policy handles this automatically at the time limits above)
+2. Notify your engineering manager via Slack DM
+3. For data loss or security incidents, immediately notify security@codenest.dev
+
+Alert noise and false positives:
+If an alert fires more than 3 times in a week without a real incident, file a ticket to adjust the threshold. Do not silence alerts without filing a ticket — silence without a ticket is an on-call policy violation.
+
+On-call compensation:
+On-call engineers receive an on-call stipend of $200/week. Hours worked during off-hours incidents (SEV1/SEV2 between 10pm-8am local time) qualify for additional compensatory time at 1.5x. Log incident hours in your timesheet under the "On-Call Incidents" project code.
+
+Swapping rotations:
+Post swap requests in #on-call-swaps at least 48 hours in advance. Both engineers must confirm the swap and update PagerDuty directly — manager approval is not required.
+
+Runbooks: runbooks.codenest.dev | PagerDuty: codenest.pagerduty.com | Escalations: platform@codenest.dev

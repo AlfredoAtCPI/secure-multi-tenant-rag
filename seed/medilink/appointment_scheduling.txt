@@ -1,0 +1,26 @@
+title: MediLink Appointment Scheduling Guide
+
+Scheduling an appointment:
+Log into the MediLink Patient Portal at portal.medilink.health. Navigate to Appointments > Schedule New. Select your preferred provider, appointment type, and available time slot. You will receive a confirmation email and SMS within 5 minutes.
+
+Appointment types:
+- In-person visit: available at your selected clinic location
+- Telehealth video visit: conducted via the MediLink app or web browser
+- Phone consultation: for follow-ups and prescription refill discussions only
+- Urgent care same-day: available Monday-Friday 8am-4pm; select "Urgent - Same Day" and a triage nurse will confirm availability within 1 hour
+
+Rescheduling and cancellations:
+Cancel or reschedule at least 24 hours before your appointment to avoid a $35 late cancellation fee. Cancellations made less than 2 hours before the appointment are charged the full visit copay. Use the portal, the MediLink app, or call 1-888-MEDILINK.
+
+Appointment reminders:
+MediLink sends automated reminders 48 hours and 2 hours before your appointment via your preferred contact method. Update your notification preferences in Portal > My Profile > Notifications.
+
+Referrals:
+Specialist appointments require a referral from your primary care provider (PCP) unless your insurance plan allows direct specialist access. Submit referral requests through Portal > My Care Team > Request Referral. Referrals are typically processed within 2 business days.
+
+Preparing for your visit:
+- Complete the pre-visit questionnaire sent 24 hours before your appointment
+- Bring your insurance card and a valid photo ID to in-person visits
+- For telehealth: test your camera and microphone at telehealth.medilink.health/test at least 15 minutes before your appointment
+
+Contact: scheduling@medilink.health | 1-888-MEDILINK

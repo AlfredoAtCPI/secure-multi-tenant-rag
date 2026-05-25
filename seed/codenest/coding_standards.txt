@@ -1,0 +1,39 @@
+title: CodeNest Engineering Coding Standards
+
+Language versions:
+- Python: 3.11+ (enforced via .python-version in each repo)
+- TypeScript: 5.x strict mode (noImplicitAny, strictNullChecks enabled)
+- Go: latest stable release (updated quarterly)
+
+Code review standards:
+All code changes require at least one approval for non-production paths and two approvals for production-path changes. Reviewers are expected to check for: correctness, security (OWASP top 10), test coverage, and performance implications. Nits are marked [nit] and are non-blocking.
+
+Testing requirements:
+- Unit test coverage must not drop below 80% for any PR (enforced by CI)
+- Integration tests required for any new API endpoint or database migration
+- Load tests required before any change expected to increase traffic by more than 20%
+- All tests must be deterministic — no flaky tests are merged (use retry budgets sparingly)
+
+Documentation:
+- Public API endpoints: OpenAPI spec updated in the same PR
+- New environment variables: added to .env.example and the team wiki
+- Architecture decisions: captured in ADRs (Architecture Decision Records) in docs/adr/
+
+Security:
+- No secrets in code or git history — use AWS Secrets Manager or environment variables
+- All user input must be validated at the API boundary (Pydantic for Python, Zod for TypeScript)
+- SQL queries must use parameterized statements — no string interpolation into queries
+- Dependencies: run `pip-audit` / `npm audit` in CI; critical vulnerabilities block merge
+
+Branch naming:
+- Features: feature/TICKET-ID-short-description
+- Bugfixes: fix/TICKET-ID-short-description
+- Hotfixes: hotfix/TICKET-ID-short-description
+
+Commit messages:
+Follow Conventional Commits: type(scope): description. Types: feat, fix, docs, refactor, test, chore. Example: feat(payments): add retry logic for failed webhook deliveries
+
+Linting and formatting:
+- Python: ruff for linting, black for formatting (line length 88)
+- TypeScript: ESLint with the codenest config, Prettier for formatting
+- CI blocks merge on any lint error
