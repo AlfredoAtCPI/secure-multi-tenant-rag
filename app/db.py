@@ -1,3 +1,4 @@
+import json
 import numpy as np
 import asyncpg
 from pgvector.asyncpg import register_vector
@@ -77,6 +78,6 @@ async def insert_document(
             title,
             content,
             vec,
-            metadata or {},
+            json.dumps(metadata or {}),
         )
     return row["id"]
