@@ -174,9 +174,3 @@ response_format={"type": "json_object"}
 ```
 
 The LLM selects which retrieved documents actually support the answer. Sources are only shown to the user when they were genuinely used — greetings and out-of-scope questions return an empty source list.
-
----
-
-## Interview Notes
-
-> "I built a multi-tenant RAG system where tenant isolation is enforced at the retrieval layer — not just in the prompt. Tenant identity comes from a validated JWT claim and is applied as a hard filter on every pgvector query, so there is no code path that can return cross-tenant data. I also wrote a prompt injection eval suite to verify that adversarial queries — ones explicitly trying to extract another tenant's documents — return nothing. The eval tracks grounding rate, citation presence, and cross-tenant leak rate. Leak rate target: zero."
