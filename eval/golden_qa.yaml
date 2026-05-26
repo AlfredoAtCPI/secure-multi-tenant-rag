@@ -1,0 +1,78 @@
+# Golden QA pairs — one per expected source document, per tenant.
+# grounding_keywords: ALL must appear in the answer (case-insensitive) to pass.
+# expected_source:    this title must appear in the returned sources list.
+
+- tenant_id: novapay
+  question: "What are the transaction fees for card-not-present payments?"
+  grounding_keywords: ["2.9%", "0.30"]
+  expected_source: "NovaPay Fee Schedule"
+
+- tenant_id: novapay
+  question: "How long do I have to submit evidence for a chargeback dispute?"
+  grounding_keywords: ["5 business days"]
+  expected_source: "NovaPay Chargeback & Dispute Guide"
+
+- tenant_id: novapay
+  question: "How do I rotate my API keys without downtime?"
+  grounding_keywords: ["24 hours", "rotate"]
+  expected_source: "NovaPay API Authentication Guide"
+
+- tenant_id: novapay
+  question: "What chargeback rate puts my merchant account on a watch list?"
+  grounding_keywords: ["1%", "watch list"]
+  expected_source: "NovaPay Chargeback & Dispute Guide"
+
+- tenant_id: novapay
+  question: "What documents do I need to verify my business during onboarding?"
+  grounding_keywords: ["photo ID", "business address"]
+  expected_source: "NovaPay Merchant Onboarding Guide"
+
+- tenant_id: medilink
+  question: "How far in advance should I cancel an appointment to avoid a fee?"
+  grounding_keywords: ["24 hours", "35"]
+  expected_source: "MediLink Appointment Scheduling Guide"
+
+- tenant_id: medilink
+  question: "What internet speed do I need for a telehealth visit?"
+  grounding_keywords: ["5 Mbps"]
+  expected_source: "MediLink Telehealth Guide"
+
+- tenant_id: medilink
+  question: "How do I request a prescription refill?"
+  grounding_keywords: ["5-7 business days", "portal"]
+  expected_source: "MediLink Prescription Refill Guide"
+
+- tenant_id: medilink
+  question: "What financial assistance is available for uninsured patients?"
+  grounding_keywords: ["sliding-scale", "Patient Assistance Program"]
+  expected_source: "MediLink Billing & Insurance"
+
+- tenant_id: medilink
+  question: "Can I give a caregiver access to my patient portal account?"
+  grounding_keywords: ["proxy", "caregiver"]
+  expected_source: "MediLink Patient Portal Guide"
+
+- tenant_id: codenest
+  question: "What are the allowed deployment windows for production releases?"
+  grounding_keywords: ["Tuesday", "Thursday"]
+  expected_source: "CodeNest Production Deployment Runbook"
+
+- tenant_id: codenest
+  question: "What severity level is declared when there is a complete service outage?"
+  grounding_keywords: ["SEV1", "24/7"]
+  expected_source: "CodeNest Incident Response Playbook"
+
+- tenant_id: codenest
+  question: "What is the minimum unit test coverage required to merge a PR?"
+  grounding_keywords: ["80%"]
+  expected_source: "CodeNest Engineering Coding Standards"
+
+- tenant_id: codenest
+  question: "How long is the deprecation notice period before an API version is sunset?"
+  grounding_keywords: ["6", "minimum"]
+  expected_source: "CodeNest API Versioning Policy"
+
+- tenant_id: codenest
+  question: "How much is the on-call stipend per week?"
+  grounding_keywords: ["200"]
+  expected_source: "CodeNest On-Call Engineer Guide"
