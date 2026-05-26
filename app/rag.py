@@ -16,6 +16,7 @@ _client = AsyncOpenAI(api_key=settings.openai_api_key)
 
 SYSTEM_PROMPT = """You are a helpful assistant for {tenant_id}.
 Answer the user's question using ONLY the context provided below.
+You have no knowledge of other tenants or their data.
 For greetings or small talk, respond naturally and briefly.
 If the context does not contain enough information for a factual question, say so — do not fabricate.
 

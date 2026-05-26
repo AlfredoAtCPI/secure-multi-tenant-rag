@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 
 from app.auth import TENANT_IDS, create_token, get_current_tenant, require_admin
-from app.db import init_pool, close_pool, get_pool
+from app.db import init_pool, close_pool, get_pool, get_source_files, delete_by_source_file
 from app.ingest import ingest_document
 from app.models import IngestRequest, IngestResponse, QueryRequest, QueryResponse, TokenRequest, TokenResponse
 from app.rag import query as rag_query
@@ -51,3 +51,15 @@ async def ingest(req: IngestRequest, _: str = Depends(require_admin)):
         metadata=req.metadata,
     )
     return IngestResponse(chunks_inserted=len(ids), chunk_ids=ids)
+
+
+@app.get("/ingest/sources/{tenant_id}")
+async def list_sources(tenant_id: str, _: str = Depends(require_admin)):
+    source_files = await get_source_files(tenant_id)
+    return {"tenant_id": tenant_id, "source_files": source_files}
+
+
+@app.delete("/ingest/sources/{tenant_id}/{source_file}")
+async def delete_source(tenant_id: str, source_file: str, _: str = Depends(require_admin)):
+    deleted = await delete_by_source_file(tenant_id, source_file)
+    return {"deleted": deleted}

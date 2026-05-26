@@ -10,22 +10,23 @@ Tenant identity comes from a validated JWT claim and is applied as a hard filter
 
 ## Architecture
 
-```
-Browser (React UI)
-  │
-  ▼
-FastAPI
-  ├── POST /auth/token       → issue JWT (tenant_id in claims)
-  ├── POST /ingest            → embed + store docs (admin only)
-  └── POST /query             → RAG query
-        │
-        ├── 1. Validate JWT → extract tenant_id
-        ├── 2. Embed question (OpenAI text-embedding-3-small)
-        ├── 3. pgvector search  WHERE tenant_id = $1  ← hard filter
-        ├── 4. LLM call with JSON mode (gpt-4o-mini)
-        │      → returns { answer, relevant_source_ids }
-        │      → retries up to 3x on invalid JSON
-        └── 5. Return answer + cited sources only
+```mermaid
+flowchart TD
+    Browser["Browser (React UI)"]
+
+    Browser -->|"POST /auth/token"| Auth["JWT Issue\ntenant_id in claims"]
+    Browser -->|"POST /query + Bearer token"| Q1
+
+    subgraph FastAPI
+        Q1["1. Validate JWT\nextract tenant_id"]
+        Q2["2. Embed question\ntext-embedding-3-small"]
+        Q3["3. pgvector search\nWHERE tenant_id = $1"]
+        Q4["4. LLM call — gpt-4o-mini\nJSON mode · 3x retry\n{ answer, relevant_source_ids }"]
+        Q5["5. Return answer\n+ cited sources only"]
+        Q1 --> Q2 --> Q3 --> Q4 --> Q5
+    end
+
+    Q3 <-->|"hard filter"| PG[("PostgreSQL\n+ pgvector")]
 ```
 
 **Key security invariant:** `tenant_id` is extracted exclusively from the validated JWT — never from the request body, query params, or headers. Every pgvector query has the tenant filter applied unconditionally.

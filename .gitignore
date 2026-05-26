@@ -12,3 +12,5 @@ build/
 *.sqlite
 frontend/node_modules/
 frontend/dist/
+skills-lock.json
+.agents/
